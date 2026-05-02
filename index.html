@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kerolos & Rana | Wedding Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --royal-gold: #d4af37; --dark: #1c1c1c; --glass: rgba(255, 255, 255, 0.95); }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark); background: #ffffff; overflow-x: hidden; }
+
+        /* Preloader */
+        .intro { position: fixed; inset: 0; background: var(--dark); z-index: 10000; display: flex; justify-content: center; align-items: center; transition: 1s; }
+        .animate-text { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--royal-gold); }
+
+        /* Hero */
+        .hero { height: 100vh; background: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070') center/cover no-repeat; display: flex; align-items: center; justify-content: center; position: relative; }
+        .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+        .hero-content { position: relative; z-index: 2; text-align: center; color: white; padding: 20px; }
+        .names { font-family: 'Great Vibes', cursive; font-size: clamp(3.5rem, 15vw, 7rem); margin-bottom: 10px; }
+
+        /* Sections */
+        .section { padding: 80px 20px; text-align: center; }
+        .luxury-card { background: var(--glass); padding: 3rem 1.5rem; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--royal-gold); margin-bottom: 2rem; }
+
+        /* Countdown */
+        .countdown-display { display: flex; justify-content: center; gap: 10px; margin-bottom: 2rem; }
+        .time-block .number { font-size: 2.5rem; color: var(--royal-gold); display: block; font-weight: 300; }
+        .time-block .label { font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+        
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .photo-item { height: 200px; border-radius: 10px; overflow: hidden; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .photo-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Map */
+        .map-container { border-radius: 15px; overflow: hidden; border: 1px solid #ddd; margin-top: 20px; }
+        .btn-royal { background: var(--royal-gold); color: white; border: none; padding: 15px 30px; border-radius: 50px; width: 100%; font-size: 1rem; cursor: pointer; margin-top: 20px; }
+
+        /* Footer Signature */
+        .final-footer { padding: 100px 20px; background: #fafafa; }
+        .footer-names { font-family: 'Great Vibes', cursive; font-size: 4rem; color: var(--royal-gold); }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.show { opacity: 1; transform: translateY(0); }
+
+        .music-control { position: fixed; bottom: 20px; right: 20px; background: var(--royal-gold); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 9999; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <div class="intro" id="intro"><h1 class="animate-text">Kerolos & Rana</h1></div>
+
+    <div class="music-control" id="musicBtn">♪
+        <audio id="bgMusic" loop preload="auto">
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="section hero">
+        <div class="overlay"></div>
+        <div class="hero-content reveal">
+            <h2 style="font-weight: 300; letter-spacing: 3px;">THE WEDDING OF</h2>
+            <h1 class="names">Kerolos & Rana</h1>
+            <p>28 . 05 . 2026</p>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="luxury-card">
+            <h2 class="section-title">Save The Date</h2>
+            <div id="countdown" class="countdown-display"></div>
+            <p>📍 Mallawy, Egypt</p>
+            <p>📅 Thursday, 7:00 PM</p>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="gallery-grid">
+            <div class="photo-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc"></div>
+            <div class="photo-item"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a"></div>
+            <div class="photo-item"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed"></div>
+            <div class="photo-item"><img src="https://images.unsplash.com/photo-1519741497674-611481863552"></div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <h2 class="section-title">Location</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56220!2d30.8123!3d27.7313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145b1f8078c9497d%3A0xc31248464a974955!2sMalawi!5e0!3m2!1sen!2seg!4v1714680000000" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/3f9rU3L9Y3eM2r9K8" style="text-decoration:none;"><button class="btn-royal">Open Maps</button></a>
+    </section>
+
+    <footer class="final-footer reveal">
+        <p style="letter-spacing:2px; color:#888;">WE ARE WAITING FOR YOU</p>
+        <h2 class="footer-names">Kerolos & Rana</h2>
+        <p style="color:#e91e63; font-size:1.5rem; margin:10px;">❤</p>
+    </footer>
+
+    <script>
+        // Preloader
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('intro').style.opacity = '0';
+                setTimeout(() => document.getElementById('intro').style.display = 'none', 1000);
+            }, 1500);
+        };
+
+        // Music Logic (Works on Scroll/Click for Mobile)
+        const audio = document.getElementById('bgMusic');
+        const playMusic = () => {
+            audio.play().catch(() => {});
+            window.removeEventListener('scroll', playMusic);
+            window.removeEventListener('click', playMusic);
+        };
+        window.addEventListener('scroll', playMusic);
+        window.addEventListener('click', playMusic);
+
+        // Countdown
+        const target = new Date("May 28, 2026 19:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = target - now;
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById('countdown').innerHTML = `
+                <div class="time-block"><span class="number">${days}</span><span class="label">Days</span></div>
+                <div style="font-size:2rem; color:#eee;">:</div>
+                <div class="time-block"><span class="number">${hours}</span><span class="label">Hrs</span></div>
+                <div style="font-size:2rem; color:#eee;">:</div>
+                <div class="time-block"><span class="number">${mins}</span><span class="label">Min</span></div>
+            `;
+        }, 1000);
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

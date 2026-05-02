@@ -1,0 +1,89 @@
+:root {
+    --royal-gold: #d4af37;
+    --dark-royal: #1c1c1c;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dark-royal);
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+/* 🎬 Preloader */
+.intro {
+    position: fixed;
+    inset: 0;
+    background: var(--dark-royal);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+.animate-text { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--royal-gold); }
+
+/* 💒 Hero */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; position: relative;
+}
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+.hero-content { position: relative; z-index: 2; text-align: center; color: white; }
+.names { font-family: 'Great Vibes', cursive; font-size: clamp(3.5rem, 12vw, 7.5rem); margin: 20px 0; }
+
+/* 🃏 General Sections */
+.section { padding: 120px 20px; text-align: center; }
+.luxury-card {
+    background: var(--glass-bg); padding: 4rem 2rem; border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto;
+}
+.section-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--royal-gold); margin-bottom: 2.5rem; }
+
+/* ⏳ Countdown */
+.countdown-display { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; }
+.time-block .number { font-size: 4rem; color: var(--royal-gold); font-weight: 300; display: block; }
+.time-block .label { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: #999; }
+.separator { font-size: 3rem; color: #eee; padding-top: 5px; }
+
+/* 📸 Gallery */
+.gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 2rem;
+}
+.photo-item { height: 350px; overflow: hidden; border-radius: 15px; border: 8px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.photo-item:hover img { transform: scale(1.1); }
+
+/* 📍 Map */
+.map-container { max-width: 800px; margin: 0 auto; border: 1px solid #ddd; padding: 10px; border-radius: 20px; }
+.btn-location {
+    display: inline-block; margin-top: 25px; padding: 15px 40px; background: var(--dark-royal);
+    color: var(--royal-gold); text-decoration: none; border-radius: 50px; font-weight: 600; transition: 0.3s;
+}
+.btn-location:hover { background: var(--royal-gold); color: white; }
+
+/* 🖋️ Footer Signature */
+.final-footer { padding: 150px 20px; background: #fafafa; }
+.signature-area { border-top: 1px solid #eee; padding-top: 60px; max-width: 700px; margin: 0 auto; }
+.footer-names { font-family: 'Great Vibes', cursive; font-size: 5.5rem; color: var(--royal-gold); margin: 25px 0; }
+.heart-divider { color: #e91e63; font-size: 1.8rem; animation: pulse 1.5s infinite; }
+
+/* 📝 RSVP Form */
+.input-field { position: relative; margin-bottom: 30px; }
+.input-field input, .input-field select {
+    width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; outline: none; font-size: 1rem;
+}
+.input-field label { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #aaa; transition: 0.3s; pointer-events: none; }
+.input-field input:focus ~ label, .input-field input:not(:placeholder-shown) ~ label { top: -10px; background: white; padding: 0 5px; font-size: 0.8rem; color: var(--royal-gold); }
+
+.btn-royal { background: var(--royal-gold); color: white; width: 100%; padding: 18px; border: none; border-radius: 50px; cursor: pointer; font-size: 1.1rem; }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.reveal { opacity: 0; transform: translateY(50px); transition: 1.2s all ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+.music-control { position: fixed; bottom: 30px; right: 30px; background: var(--royal-gold); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2000; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
